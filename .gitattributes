@@ -1,0 +1,10 @@
+*.c text eol=lf
+*.h text eol=lf
+*.ld text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.a binary
+*.bin binary
+*.zip binary

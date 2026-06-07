@@ -570,6 +570,7 @@ void pc_npu_demo() {
 #define INPUT_BIN_DL_ADDR (0x40000000)
 #define POST_RES_OUTPUT_ADDR (0x50000000)
 #include "bm3883yarab.h"
+#include "customized_node_test.h"
 #include "npu.h"
 #include "post_proc_list.h"
 
@@ -624,7 +625,18 @@ void cpu_one_case_test() {
     }
     tftp_client_get("192.168.1.10", "input.bin", INPUT_BIN_DL_ADDR);
     temp = wait_tftp_tsfr_done();
+
+    regist_custom_func();
+
     NPU_CASE_DEF *model = npu_load_case(NET_BIN_DL_ADDR, INPUT_BIN_DL_ADDR , 0);
+    if (model == NULL) {
+        sp_log(LOG_ERROR_83Y, "npu_load_case failed. EXIT!\n");
+        tftp_session_end();
+        unregist_custom_func();
+        npu_free();
+        npu_power_off();
+        return;
+    }
 
     npu_set_curr_case(model);
 
@@ -670,6 +682,7 @@ void cpu_one_case_test() {
     tftp_session_end(); // <-- 移动到这里！
 
     npu_free_case(model);
+    unregist_custom_func();
     npu_free();
     npu_power_off();
 }
