@@ -1,0 +1,6 @@
+#ifndef MAC_COMPILE_FLAG_H
+#define MAC_COMPILE_FLAG_H
+
+#define MAC_PRINT_VERBOSE 0
+
+#endif

@@ -1,0 +1,6 @@
+#ifndef LWIP_COMPILE_FLAG_H
+#define LWIP_COMPILE_FLAG_H
+
+#define LWIP_PRINT_VERBOSE 0
+
+#endif

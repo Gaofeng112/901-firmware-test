@@ -1,0 +1,29 @@
+# Build outputs
+npu_run/build/
+*.o
+*.elf
+*.map
+*.asm
+*.readelf
+
+# Packaged archives
+zip/
+*.zip
+
+# Local test outputs and generated data
+test/*.bin
+test/build.log
+test/de.txt
+test/gr.txt
+test/test
+test/test_softmax
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor and OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

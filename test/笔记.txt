@@ -1,0 +1,5 @@
+.npy一个输入文件
+1.在a_turn.py生成input.bin
+2.看输出形状，改main函数输出的shape,然后./makeapp,tftpd32更改文件路径
+3.上板得到output.bin后，需要小端转化大端，运行cov_BS.py
+4.最后运行compare.py比较输出误差
